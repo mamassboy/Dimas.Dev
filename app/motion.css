@@ -1,0 +1,51 @@
+.menu-inner strong { transition: transform .32s var(--out); }
+.menu-inner strong::after { content: attr(data-label); display: block; height: 0; color: var(--ice); }
+.menu-inner a:is(:hover,:focus-visible) strong { transform: translateY(-100%); }
+#menu[open] { animation: menu .42s var(--out); }
+@keyframes menu { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes enter { from { transform: translateY(102%); } to { transform: translateY(0); } }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes run { to { transform: translateX(-100%); } }
+@keyframes fold { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes rise { from { transform: translateY(80%); } to { transform: translateY(0); } }
+#wordmark span:first-child img { animation: enter .48s var(--out); }
+#wordmark span:last-child img { animation: enter .42s .22s var(--out) backwards; }
+[data-loop] .track { animation: run 28s linear infinite paused; }
+.track { min-width: 850px; }
+@media (max-width: 1099px) { .track { min-width: 658px; } }
+.seal img { animation: rotate 7.2s linear infinite paused; }
+[data-visible=true] .track, .seal[data-visible=true] img { animation-play-state: running; }
+#home:has(.pause[aria-pressed=true], #menu[open]) :is(.track,.seal img) { animation-play-state: paused; }
+.field button, .sample { transition: color .36s, opacity .36s, scale .36s var(--out), transform .36s var(--out); }
+.sample { scale: .88; }
+.field:has([data-active=true]) .sample { opacity: 1; scale: 1; }
+.hint p { animation: fold .36s var(--out); }
+.result { animation: fold .32s var(--out); }
+details .arrow { transition: transform .32s var(--out); }
+.sky.rise { animation: rise .72s var(--out); }
+@media (hover:hover) and (pointer:fine) {
+  .crop img { transition: scale .32s var(--out); }
+  .reel .crop:not([data-timeline=gsap]) .reel-media { transition: transform .48s var(--out); }
+  a:is(:hover,:focus-visible) .crop img { scale: 1.06; }
+}
+@supports (transition-behavior: allow-discrete) {
+  #menu {
+    animation: none;
+    clip-path: inset(0 0 100%);
+    transition: clip-path .42s var(--out), overlay .42s allow-discrete, display .42s allow-discrete;
+  }
+  #menu[open] { animation: none; clip-path: inset(0); }
+  #menu:not([open]) { pointer-events: none; }
+  @starting-style { #menu[open] { clip-path: inset(0 0 100%); } }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  *,*::before,*::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  .menu-inner strong::after,.marquee .pause { display: none; }
+  .menu-inner a:is(:hover,:focus-visible) strong { transform: none; color: var(--ice); }
+  a:is(:hover,:focus-visible) .crop img { scale: 1; }
+  .hero .marquee { height: auto; min-height: 66px; margin-top: 12px; }
+  .marquee .track { min-width: 0; }
+  .marquee .track ul { width: 100%; gap: 8px 20px; flex-wrap: wrap; justify-content: space-around; }
+  .track li { flex: 0 1 auto; gap: 8px; }
+  .track [aria-hidden=true] { display: none; }
+}

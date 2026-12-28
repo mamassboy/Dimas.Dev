@@ -1,0 +1,37 @@
+{
+  "name": "dimas-dev",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "measure": "node scripts/measure.mjs"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.35",
+    "typescript": "5.9.3",
+    "@types/node": "20.19.33",
+    "@types/react": "18.3.28",
+    "@types/react-dom": "18.3.7",
+    "axe-core": "4.11.1",
+    "tailwindcss": "3.4.17",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.4.31",
+    "@playwright/test": "1.65.2"
+  },
+  "optionalDependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "gsap": "3.13.0"
+  }
+}

@@ -1,0 +1,44 @@
+.case .mast { min-height: 96px; }
+.case main { display: grid; gap: 40px; padding-top: 40px; }
+.case-title { display: grid; gap: 16px; }
+.case-title h1, .missing h1 { font-size: min(7.085vw,102px); text-transform: uppercase; overflow-wrap: anywhere; }
+.case-art { position: relative; overflow: clip; aspect-ratio: 1312/650; }
+.case-art img { object-fit: contain; }
+.case-art img.blurred { object-fit: cover; }
+.story, .next-project { padding-top: 22px; border-top: 1px solid var(--rule); }
+.story { display: grid; grid-template-columns: 31% 1fr; gap: 2.8%; }
+.story h2 { padding-top: 4px; }
+.story p { white-space: pre-wrap; }
+.case-actions { gap: 0 32px; }
+.case-actions .text-link { margin-block: -8px; }
+.case-actions .arrow { width: 16px; }
+.next-project { min-height: 250px; }
+.next-project .title-line { margin-top: 20px; font-size: min(5vw,72px); }
+.next-project .ring { height: 68px; width: 68px; }
+.missing p { margin-block: 16vh 36px; }
+.missing .pill { margin-top: 40px; }
+@media (max-width: 1099px) {
+  .case main { gap: 32px; padding-top: 32px; }
+  .case .mast { min-height: 80px; }
+  .case-title h1, .missing h1 { font-size: 8.85vw; }
+  .case-art { aspect-ratio: 704/426; }
+  .case-art img.blurred { filter: blur(20px) brightness(.58); transform: scale(1.15); }
+  .story { grid-template-columns: 33% 1fr; }
+  .next-project { min-height: 190px; }
+  .next-project .title-line { font-size: 5.5vw; }
+  .next-project .ring { width: 50px; height: 50px; }
+}
+@media (max-width: 699px) {
+  .case .mast { min-height: 74px; }
+  .case .mast .pill { min-height: 44px; padding-inline: 24px; font-size: 12px; }
+  .case main { gap: 26px; padding-top: 26px; }
+  .case-title h1, .missing h1 { font-size: 11.52vw; }
+  .case-title[data-slug="fraud-detection"] h1 { max-width: 7em; }
+  .case-art { aspect-ratio: 350/300; }
+  .story { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; }
+  .story h2, .case .meta { font-size: 11px; }
+  .case-actions { gap: 16px; }
+  .next-project { min-height: 150px; }
+  .next-project .title-line { font-size: 8.35vw; }
+  .next-project .ring { width: 46px; height: 46px; }
+}

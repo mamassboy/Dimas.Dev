@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.npm-cache/
+.local/
+test-results/
+playwright-report/
+screenshots/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+*.log
+DIMAS-DEV-Prompt-Codex-v2.txt
