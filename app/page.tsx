@@ -4,25 +4,26 @@ import Navigation from "@/components/Navigation";
 import Expertise from "@/components/Expertise";
 import Motion from "@/components/Motion";
 import { WorkLink } from "@/components/WorkLinks";
-import { Art, Icon, Index, Outbound, Signature, Talk } from "@/components/ui";
+import { Art, Icon, Index, Outbound, Signature, Stack, Talk } from "@/components/ui";
 
 const messages = ["Open to new projects", "Web development", "Machine learning", "Based in Indonesia"];
 
-// The reel uses the gallery originals inside the nine crops in Figma 11:13.
+// Keep the first case study in the large center crop of the reel.
+const featured = projects[0];
 const reelColumns = [
   ["dc-technologies", "hotel-booking-prediction", "fraud-detection"],
-  ["fraud-detection", "leven-barber", "dc-technologies"],
-  ["hotel-booking-prediction", "ngundang", "ngundang"],
+  ["fraud-detection", featured.slug, "dc-technologies"],
+  ["hotel-booking-prediction", "ngundang", "leven-barber"],
 ];
 
 function Reel() {
   return <div className="reel">
-    <div className="crop" role="img" aria-label="A diagonal arrangement of five projects centered on Leven Barber.">
+    <div className="crop" role="img" aria-label={`A collage of selected projects centered on ${featured.title}.`}>
       <div className="reel-media">
         <div className="collage" aria-hidden="true">
           {reelColumns.map(column =>
             <div className="strip" key={column[0]}>{column.map((slug, i) =>
-              <div className="tile" key={i}><Art name={slug} alt="" priority={slug === "leven-barber"} /></div>)}
+              <div className="tile" key={i}><Art name={slug} alt="" priority={slug === featured.slug} /></div>)}
             </div>
           )}
         </div>
@@ -59,7 +60,7 @@ function Hero() {
 function Work() {
   return <section id="projects" tabIndex={-1}>
     <Index>Selected Work</Index>
-    <p className="selection">A selection of digital products, websites,{" "}<span>and machine learning projects I&apos;ve</span>{" "}worked on.</p>
+    <p className="selection">My work in web development, product design and machine learning.</p>
     <div className="gallery">
       {projects.map((project, index) =>
         <WorkLink key={project.slug} slug={project.slug}>
@@ -69,7 +70,7 @@ function Work() {
             <h3>{project.title}</h3><span className="ring"><Icon /></span>
           </div>
           <p className="category">{project.category}</p>
-          <p className="stack">{project.stack.join("   /   ")}</p>
+          <Stack items={project.stack} />
         </WorkLink>)}
     </div>
   </section>;
@@ -134,7 +135,8 @@ function Journey() {
 }
 
 function Building() {
-  const dc = projects[1], invitations = projects[2];
+  const dc = projects.find(project => project.slug === "dc-technologies")!;
+  const invitations = projects.find(project => project.slug === "ngundang")!;
   return <section id="building" tabIndex={-1}>
     <Index>Currently Building</Index>
     <div className="building">

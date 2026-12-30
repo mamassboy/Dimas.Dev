@@ -1,7 +1,7 @@
 import { expect,test } from "@playwright/test";
 import { projects } from "../data/portfolio";
 
-test("SEO metadata, icon, crawler rules and six sitemap URLs", async ({request,page}) => {
+test("SEO metadata, icon, crawler rules and sitemap URLs", async ({request,page}) => {
   const paths = ["/", ...projects.map(project => "/projects/" + project.slug)];
   const xml = await (await request.get("/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
@@ -27,7 +27,7 @@ test("SEO metadata, icon, crawler rules and six sitemap URLs", async ({request,p
   }
 });
 
-test("all five cards open their own study and restore the gallery on touch", async ({browser,baseURL}) => {
+test("all cards open their own study and restore the gallery on touch", async ({browser,baseURL}) => {
   const page = await browser.newPage({ baseURL, hasTouch:true, viewport:{width:320,height:690}, reducedMotion:"reduce" });
   await page.goto("/");
   for(const [index,project] of projects.entries()){

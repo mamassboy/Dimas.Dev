@@ -1,14 +1,44 @@
 .case .mast { min-height: 96px; }
 .case main { display: grid; gap: 40px; padding-top: 40px; }
+.case-header { display: grid; gap: inherit; }
 .case-title { display: grid; gap: 16px; }
 .case-title h1, .missing h1 { font-size: min(7.085vw,102px); text-transform: uppercase; overflow-wrap: anywhere; }
 .case-art { position: relative; overflow: clip; aspect-ratio: 1312/650; }
 .case-art img { object-fit: contain; }
 .case-art img.blurred { object-fit: cover; }
+.case .interactive-case { --column: 38%; --gutter: 5%; gap: 0; padding-top: 0; }
+.interactive-case .case-header { grid-template-columns: var(--column) minmax(0,1fr); gap: var(--gutter); align-items: center; padding-block: clamp(48px,5vw,76px); }
+.interactive-case .case-title { gap: 22px; }
+.interactive-case .text-muted { color: #c7c7ce; max-width: 40ch; text-wrap: pretty; }
+.interactive-case .stack { color: var(--ink); margin-top: 6px; }
+.case-views {
+  --inset: 14px;
+  display: flex; flex-wrap: wrap; align-items: center; min-width: 0;
+  background: var(--surface); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--rule);
+  row-gap: var(--inset); padding-bottom: var(--inset);
+}
+.case-views > img { display: none; width: 100%; height: auto; order: -1; border-radius: 16px 16px 0 0; }
+.case-views input:checked + label + img { display: block; }
+.case-views label {
+  display: grid; place-items: center; min-height: 44px; padding: 0 20px;
+  font: 600 13px/1.3 Inter, sans-serif; color: #b5b5c0;
+  border: 1px solid #45454f; background: var(--canvas); cursor: pointer;
+}
+.case-views label:first-of-type { margin-left: var(--inset); border-radius: 30px 0 0 30px; }
+.case-views label:last-of-type { border-radius: 0 30px 30px 0; }
+.case-views label:hover { color: var(--ink); }
+.case-views input:checked + label { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.case-views input:focus-visible + label { outline: 3px solid var(--ice); outline-offset: 3px; z-index: 1; }
+.case-views .case-actions { margin-left: auto; margin-right: var(--inset); }
+.case-views .pill { gap: 10px; min-height: 44px; padding-inline: 20px; background: #294fe5; color: white; border: 0; text-transform: none; }
+.case-views .pill:hover { background: #2446ce; }
 .story, .next-project { padding-top: 22px; border-top: 1px solid var(--rule); }
 .story { display: grid; grid-template-columns: 31% 1fr; gap: 2.8%; }
 .story h2 { padding-top: 4px; }
 .story p { white-space: pre-wrap; }
+.interactive-case .story { grid-template-columns: var(--column) minmax(0,1fr); gap: var(--gutter); padding-block: 30px; }
+.interactive-case .story p { max-width: 68ch; text-wrap: pretty; }
+.interactive-case .next-project { padding-top: 32px; min-height: 200px; }
 .case-actions { gap: 0 32px; }
 .case-actions .text-link { margin-block: -8px; }
 .case-actions .arrow { width: 16px; }
@@ -27,6 +57,19 @@
   .next-project { min-height: 190px; }
   .next-project .title-line { font-size: 5.5vw; }
   .next-project .ring { width: 50px; height: 50px; }
+  .interactive-case .case-title { gap: 16px; }
+  .interactive-case .story { padding-block: 24px; }
+  .case-views { --inset: 10px; }
+  .case-views label, .case-views .pill { padding-inline: 14px; font-size: 12px; }
+}
+@media (min-width: 960px) {
+  .interactive-case h1 { font-size: min(4.35vw,63px); }
+}
+@media (max-width: 959px) {
+  .interactive-case .case-header { grid-template-columns: minmax(0,1fr); gap: 26px; padding-block: 36px; }
+  .interactive-case h1 { font-size: 8vw; }
+  .interactive-case .text-muted { max-width: 60ch; }
+  .interactive-case .stack { margin-top: 0; }
 }
 @media (max-width: 699px) {
   .case .mast { min-height: 74px; }
@@ -35,6 +78,16 @@
   .case-title h1, .missing h1 { font-size: 11.52vw; }
   .case-title[data-slug="fraud-detection"] h1 { max-width: 7em; }
   .case-art { aspect-ratio: 350/300; }
+  .interactive-case .case-header { padding-block: 30px; gap: 22px; }
+  .interactive-case h1 { font-size: 11.3vw; }
+  .interactive-case .case-title { gap: 14px; }
+  .interactive-case .stack { font-size: 11px; }
+  .case-views { --inset: 9px; border-radius: 12px; }
+  .case-views > img { border-radius: 12px 12px 0 0; }
+  .case-views label, .case-views .pill { padding-inline: clamp(9px,3vw,16px); gap: 6px; }
+  .case-views .arrow { width: 14px; }
+  .interactive-case .story { gap: 10px; padding-block: 22px; }
+  .interactive-case .next-project { min-height: 146px; padding-top: 22px; }
   .story { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; }
   .story h2, .case .meta { font-size: 11px; }
   .case-actions { gap: 16px; }

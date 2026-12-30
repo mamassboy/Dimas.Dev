@@ -99,7 +99,7 @@ for (const width of [1440, 768, 390, 320]) {
           expect(box!.x + box!.width).toBeLessThanOrEqual(width);
         }
       }
-      await page.locator(".project").nth(1).click();
+      await page.locator("#work-dc-technologies").click();
       await expect(page).toHaveURL(/projects\/dc-technologies$/);
       await expect(page.getByRole("link",{name:/Visit website/})).toHaveAttribute("href",contact.website);
       await expect(page.getByRole("link",{name:/Explore services/})).toHaveAttribute("href",contact.services);
@@ -108,7 +108,28 @@ for (const width of [1440, 768, 390, 320]) {
   });
 }
 
-test("five case studies, refresh, next and return position", async ({page}) => {
+test("McDonald’s preview switches between both views by touch and keyboard without JavaScript", async ({browser, baseURL}) => {
+  const page = await browser.newPage({baseURL, javaScriptEnabled: false, hasTouch: true, viewport: {width: 320, height: 690}});
+  await page.goto("/");
+  await page.locator("#work-mcdonalds-3d").tap();
+  await expect(page.getByRole("heading", {level: 1})).toHaveText("McDonald’s 3D");
+  const preview = page.getByRole("group", {name: "Product preview"});
+  const live = preview.getByRole("link", {name: /Live demo/});
+  await expect(live).toHaveAttribute("href", "https://clonemcd.vercel.app/");
+  await expect(page.getByRole("link", {name: /Live demo/})).toHaveCount(1);
+  const layers = preview.getByText("Layers", {exact: true});
+  const controls = await Promise.all([layers.boundingBox(), live.boundingBox()]);
+  expect(controls[0]!.y).toBeCloseTo(controls[1]!.y, 0);
+  const visibleImage = preview.getByRole("img");
+  await expect(visibleImage).toHaveAttribute("src", "/art/case-mcdonalds-3d.webp");
+  await layers.tap();
+  await expect(visibleImage).toHaveAttribute("src", "/art/case-mcdonalds-3d-layers.webp");
+  await preview.getByRole("radio", {name: "Layers"}).press("ArrowLeft");
+  await expect(visibleImage).toHaveAttribute("src", "/art/case-mcdonalds-3d.webp");
+  await page.close();
+});
+
+test("case studies, refresh, next and return position", async ({page}) => {
   await page.goto("/");
   const first = page.locator(".project").first();
   await first.evaluate(el=>el.scrollIntoView({block:"center"}));
@@ -118,16 +139,20 @@ test("five case studies, refresh, next and return position", async ({page}) => {
     await expect(page).toHaveURL(new RegExp(p.slug + "$"));
     expect((await page.reload())?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveText(p.title);
-    await expect(page.locator(".story")).toHaveCount(8);
+    await expect(page.locator(".story")).toHaveCount(p.views ? 5 : 8);
+    for (const text of [p.overview, p.role, p.problem, p.process, p.result, p.learnings]) {
+      await expect(page.getByText(text, {exact:true})).toBeVisible();
+    }
+    if (p.views) await expect(page.locator(".case-title .stack li")).toHaveText(p.stack);
     await checkLinks(page);
     for (const {target,label} of p.actions) {
       await expect(page.locator(".case-actions a").filter({hasText:label})).toHaveAttribute("href",contact[target]);
     }
     const next = page.locator(".next-project");
-    await expect(next).toHaveAttribute("href","/projects/" + projects[(i+1)%5].slug);
+    await expect(next).toHaveAttribute("href","/projects/" + projects[(i+1)%projects.length].slug);
     await next.click();
   }
-  await expect(page).toHaveURL(/projects\/leven-barber$/);
+  await expect(page).toHaveURL("/projects/" + projects[0].slug);
   await page.getByRole("link",{name:/back to work/i}).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect.poll(async () => Math.abs((await first.boundingBox())!.y - initial)).toBeLessThan(6);
@@ -169,7 +194,7 @@ test("static content and lab without JavaScript", async ({browser,baseURL}) => {
   await expect(page.locator(".menu-toggle")).toBeHidden();
   await page.locator('.static-nav a[href="#expertise"]').click();
   await expect(page.locator("#expertise")).toBeInViewport();
-  await expect(page.locator(".project")).toHaveCount(5);
+  await expect(page.locator(".project")).toHaveCount(projects.length);
   await page.locator("summary").first().click();
   await expect(page.locator(".result").first()).toBeVisible();
   await page.close();

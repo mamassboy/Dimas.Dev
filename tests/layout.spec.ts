@@ -40,8 +40,26 @@ for (const width of widths) {
           ...outside.map(el => el.tagName + " " + el.className + " " + el.textContent?.slice(0,40))];
       });
       expect.soft(overflow, url).toEqual([0]);
+      if (slug === "mcdonalds-3d") {
+        const lines = await page.locator("h1").evaluate(heading =>
+          heading.getBoundingClientRect().height / parseFloat(getComputedStyle(heading).lineHeight));
+        expect(Math.round(lines)).toBe(1);
+      }
       expect(await page.locator('a:not([href]),a[href=""],a[href="#"],a a').count()).toBe(0);
       if (!slug) {
+        const covers = await page.locator(".project .crop").evaluateAll(items => items.map(el => {
+          const {top, bottom} = el.getBoundingClientRect();
+          return {top, bottom};
+        }));
+        for (let i = 1; i < covers.length; i++) {
+          const previous = covers[i - 1], current = covers[i];
+          if (width >= 700 && i % 2 === 1) {
+            expect(Math.abs(current.top - previous.top)).toBeLessThan(1);
+            expect(Math.abs(current.bottom - previous.bottom)).toBeLessThan(1);
+          } else {
+            expect(current.top).toBeGreaterThan(previous.bottom);
+          }
+        }
         await page.waitForTimeout(750);
         await page.getByRole("button", {name:"Pause motion"}).click();
         await page.evaluate(() => window.scrollTo(0,0));

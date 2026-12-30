@@ -5,6 +5,7 @@ export const contact = {
   github: "https://github.com/mamassboy",
   research: "https://github.com/mamassboy/Mitigating-E-Commerce-Fraud-Losses-Cost-Sensitive-Explainable-XGBoost-Model",
   website: "https://dctechnologies.vercel.app/",
+  mcdonalds: "https://clonemcd.vercel.app/",
   services: "https://lynk.id/dimasaryaarjuna",
 } as const;
 
@@ -40,6 +41,7 @@ export interface Project {
   status: string;
   category: string;
   alt: string;
+  views?: { label: string; image: string; alt: string }[];
   overview: string;
   problem: string;
   role: string;
@@ -51,6 +53,33 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "mcdonalds-3d",
+    title: "McDonald’s 3D",
+    status: "Independent concept",
+    category: "Web development / Interactive 3D",
+    alt: "The Double Melt burger on the red homepage of a McDonald’s Indonesia menu concept.",
+    views: [
+      {
+        label: "Assembled",
+        image: "case-mcdonalds-3d",
+        alt: "The Double Melt with two beef patties and melted cheese between sesame buns."
+      },
+      {
+        label: "Layers",
+        image: "case-mcdonalds-3d-layers",
+        alt: "The same burger opened up to reveal the buns, sauce, lettuce, pickles, cheese and patties."
+      }
+    ],
+    overview: "An interactive take on the McDonald’s Indonesia menu by DC Technologies. Rotate a Double Melt, pull it apart layer by layer and build a meal.",
+    problem: "A photo hides most of what’s inside a burger. I wanted people to see every ingredient without leaving the menu.",
+    role: "I built the 3D viewer, menu search and Racik Paket, the meal builder.",
+    process: "Swipe up to separate the ingredients, down to put them back together or sideways to rotate the burger. The arrow keys work too.",
+    stack: ["JavaScript", "Three.js", "WebGL 2", "glTF"],
+    result: "Visitors can pair a Double Melt or Ayam Gulai with sides, add a Hot Apple Pie and copy their selection. The demo doesn’t place orders.",
+    learnings: "I reused one WebGL canvas for the active product. When visitors prefer reduced motion, still images show the same ingredients in both views.",
+    actions: [{ label: "Live demo", target: "mcdonalds" }]
+  },
   {
     slug: "leven-barber",
     title: "Leven Barber",

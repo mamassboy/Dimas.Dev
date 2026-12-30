@@ -33,6 +33,12 @@ export function Index({ children }: { children: ReactNode }) {
   return <h2 className="index"><span aria-hidden="true">{"//"}</span><span>{children}</span><span aria-hidden="true">{"//"}</span></h2>;
 }
 
+export function Stack({ items }: { items: string[] }) {
+  return <ul className="stack" aria-label="Technology stack">
+    {items.map(item => <li key={item}>{item}</li>)}
+  </ul>;
+}
+
 const vectors = new Set(["dc-technologies", "seal", "agency"]);
 
 export function Art({ name, alt, priority = false }: { name: string; alt: string; priority?: boolean }) {
