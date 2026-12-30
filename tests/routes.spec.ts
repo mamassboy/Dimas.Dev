@@ -7,8 +7,15 @@ test("SEO metadata, icon, crawler rules and sitemap URLs", async ({request,page}
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]));
   expect(urls.map(url=>url.pathname)).toEqual(paths);
   const robots = await (await request.get("/robots.txt")).text();
-  if (["localhost","127.0.0.1"].includes(urls[0].hostname)) expect(robots).toContain("Disallow: /");
-  else expect(robots).toContain(urls[0].origin + "/sitemap.xml");
+  const configured = process.env.SITE_URL?.trim();
+  const productionHost = process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (configured) {
+    expect(urls[0].origin).toBe(new URL(configured).origin);
+    expect(robots).toContain(urls[0].origin + "/sitemap.xml");
+  } else {
+    expect(robots).toContain("Disallow: /");
+    if (productionHost) expect(urls[0].origin).toBe(`https://${productionHost}`);
+  }
   for (const path of paths) {
     await page.goto(path);
     await expect(page).toHaveTitle(/DIMAS\.DEV/);
@@ -16,6 +23,7 @@ test("SEO metadata, icon, crawler rules and sitemap URLs", async ({request,page}
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
     const image = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!);
     expect(image.origin).toBe(urls[0].origin);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", image.href);
     expect((await request.get(image.pathname)).ok()).toBeTruthy();
     const icon = await page.locator('link[rel="icon"]').getAttribute("href");
     expect(icon).toBe("/icons/daa.svg");

@@ -45,9 +45,10 @@ Screenshot ada di `screenshots\<lebar>\`. Trace kegagalan tersimpan di `test-res
 - Aset gambar berada di `public/art`, ikon di `public/icons`, dan Inter di `public/fonts`. Ekspor visual proyek saja dari Figma. Hindari menaruh lembar foto sumber di folder publik.
 - Aturan layout, breakpoint, gerak dan studi kasus ada di `app/*.css`. Navigasi dan efek berada di `components`.
 
-## Persiapan Vercel
+## Produksi di Vercel
 
-Setelah izin publikasi diberikan, gunakan preset Next.js dengan root proyek ini, Node 22, instalasi `npm ci --include=optional` dan build `npm run build`. Tetapkan `SITE_URL` ke origin HTTPS resmi sebelum build, tanpa path atau parameter. Untuk pengujian konfigurasi lokal salin .env.example ke .env.local. Bila kosong, Open Graph dan sitemap memakai alamat loopback, robots menolak pengindeksan, dan canonical produksi dihilangkan.
+Push ke `main` memicu deployment [DIMAS.DEV](https://dimas-dev-ivory.vercel.app/) di Vercel. Proyek memakai preset Next.js dengan direktori ini sebagai root. Untuk instalasi bersih gunakan Node 22, `npm ci --include=optional` dan `npm run build`.
 
-Periksa kembali versi Next.js yang didukung platform dan pembaruan keamanan sebelum rilis. Jalankan ulang seluruh pemeriksaan pada instalasi bersih. Tidak ada push atau deployment dalam pekerjaan ini.
-"# Dimas.Dev" 
+Jika `SITE_URL` kosong, build produksi memakai `VERCEL_PROJECT_PRODUCTION_URL` untuk gambar pratinjau, tautan berbagi dan sitemap. Build lokal dan preview memakai alamat loopback. Pengindeksan tetap dinonaktifkan sampai `SITE_URL` diisi dengan origin HTTPS resmi tanpa path atau parameter. Nilai tersebut juga menentukan URL canonical.
+
+Periksa kembali versi Next.js yang didukung platform dan pembaruan keamanan sebelum rilis. Jalankan ulang seluruh pemeriksaan pada instalasi bersih.
